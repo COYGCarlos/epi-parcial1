@@ -84,7 +84,8 @@
             <!-- Pantalla de Inicio (Ajustada a PLURAL) -->
             <div id="start-screen">
                 <h2 class="text-3xl lg:text-4xl font-extrabold text-primary-dark mb-4 border-b pb-4 border-gray-200">¡Evaluación de Conceptos!</h2>
-                <p class="mb-6 text-gray-700">Este test interactivo seleccionará <b>10 preguntas aleatorias</b> de 70 conceptos fundamentales</b> de la Unidad 1. ¡El orden de las preguntas y las respuestas es <b>aleatorio</b> en cada intento!</p>
+                <!-- TEXTO EDITADO: Banco de 80 preguntas -->
+                <p class="mb-10 text-gray-700">Este test interactivo seleccionará <b>10 preguntas aleatorias</b> de un banco de <b>80 conceptos fundamentales</b> de la Unidad 1. ¡El orden de las preguntas y las respuestas es <b>aleatorio</b> en cada intento!</p>
                 <button onclick="startQuiz()" class="w-full bg-accent-teal hover:bg-cyan-600 text-white font-bold text-lg py-3.5 rounded-xl shadow-lg transition duration-200 transform hover:scale-[1.005] hover:shadow-xl">
                     Comenzar el Desafío de 10 Preguntas
                 </button>
@@ -156,10 +157,10 @@
             }
         }
 
-        // Banco completo de 50 preguntas - Opciones revisadas para ser menos obvias
+        // Banco completo de 80 preguntas
         const initialQuizData = [
             // ----------------------------------------------------
-            // CONCEPTOS CLAVE 1: SALUD Y CONDICIONES DE TRABAJO (1-10)
+            // CONCEPTOS CLAVE 1: SALUD Y CONDICIONES DE TRABAJO (1-10 + 2 NUEVAS)
             // ----------------------------------------------------
             {
                 question: "¿Qué es la **Salud Laboral** desde la perspectiva bio-psico-social?",
@@ -170,7 +171,7 @@
                     "El conjunto de técnicas para evitar accidentes de trabajo y enfermedades profesionales.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "La <b>Salud Laboral</b> es el estado de bienestar <b>físico, mental y social</b> de los trabajadores como consecuencia de la protección frente a los riesgos derivados de su puesto de trabajo (pág. 3)."
+                explanation: "La Salud Laboral es el estado de bienestar **físico, mental y social** de los trabajadores como consecuencia de la protección frente a los riesgos derivados de su puesto de trabajo (pág. 3)."
             },
             {
                 question: "La salud, entendida desde la perspectiva bio-psico-social, incluye la **sensación de bienestar**. ¿Qué característica tiene esta sensación?",
@@ -181,7 +182,7 @@
                     "Solo se relaciona con el ambiente laboral y las relaciones con la dirección.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "El documento indica que la <b>sensación de bienestar es subjetiva de cada persona</b> y que la salud no se contempla únicamente como la ausencia de enfermedad física (pág. 3)."
+                explanation: "El documento indica que la sensación de bienestar es **subjetiva de cada persona** y que la salud no se contempla únicamente como la ausencia de enfermedad física (pág. 3)."
             },
             {
                 question: "¿Cuál de los siguientes NO es un aspecto que contemplan las **Condiciones de Trabajo**?",
@@ -192,7 +193,7 @@
                     "La organización y ejecución del trabajo, como la carga laboral.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "Las <b>Condiciones de Trabajo</b> engloban el entorno físico, las condiciones ambientales, la organización y el horario (pág. 4). La estructura legal de los Servicios de Prevención es una parte de la gestión, no de las condiciones de ejecución del trabajo."
+                explanation: "Las Condiciones de Trabajo engloban el entorno físico, las condiciones ambientales, la organización y el horario (pág. 4). La estructura legal de los Servicios de Prevención es una parte de la gestión, no de las condiciones de ejecución del trabajo."
             },
             {
                 question: "¿Qué elemento de las Condiciones de Trabajo se relaciona directamente con las **relaciones que predominan en el entorno laboral**?",
@@ -203,7 +204,7 @@
                     "El diseño ergonómico del puesto de trabajo.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "El documento menciona que el <b>Ambiente Laboral</b> está relacionado con las relaciones que predominan en el entorno de trabajo (pág. 4)."
+                explanation: "El documento menciona que el Ambiente Laboral está relacionado con las **relaciones** que predominan en el entorno de trabajo (pág. 4)."
             },
             {
                 question: "¿Qué es un **Riesgo Laboral**?",
@@ -214,7 +215,7 @@
                     "Toda circunstancia del trabajo que no ha sido evaluada previamente por la empresa.",
                 ],
                 correctAnswerIndex: 0,
-                explanation: "El <b>Riesgo Laboral</b> es la <b>probabilidad</b> de que el peligro (propiedad de algo para dañar) se materialice y cause daños a la salud (pág. 6)."
+                explanation: "El Riesgo Laboral es la **probabilidad** de que el peligro (propiedad de algo para dañar) se materialice y cause daños a la salud (pág. 6)."
             },
             {
                 question: "¿Qué aspecto de las Condiciones de Trabajo incluye la **carga de trabajo** y la **asignación de tareas**?",
@@ -225,7 +226,7 @@
                     "La Vigilancia de la Salud periódica.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "La <b>Organización y ejecución del trabajo</b> aborda cómo se estructura y distribuye el trabajo, incluyendo la carga laboral (pág. 4)."
+                explanation: "La Organización y ejecución del trabajo aborda cómo se **estructura y distribuye** el trabajo, incluyendo la carga laboral (pág. 4)."
             },
             {
                 question: "Cuando hablamos de la salud como **ausencia de enfermedad física**, ¿qué aspecto de la perspectiva bio-psico-social estamos cubriendo?",
@@ -236,7 +237,7 @@
                     "La sensación de bienestar subjetiva del individuo.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "La ausencia de enfermedad física corresponde al aspecto <b>biológico o físico</b> de la salud (pág. 3)."
+                explanation: "La ausencia de enfermedad física corresponde al aspecto **biológico o físico** de la salud (pág. 3)."
             },
             {
                 question: "Las **Condiciones Ambientales** de trabajo incluyen factores como:",
@@ -247,7 +248,7 @@
                     "El diseño ergonómico del puesto de trabajo.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "Las Condiciones Ambientales se refieren al entorno físico, incluyendo <b>ruido, vibraciones, iluminación, temperatura, y presencia de contaminantes químicos o biológicos</b> (pág. 4)."
+                explanation: "Las Condiciones Ambientales se refieren al entorno físico, incluyendo **ruido, vibraciones, iluminación, temperatura, y presencia de contaminantes**..."
             },
             {
                 question: "¿Qué disciplina preventiva se encarga de analizar los factores de riesgo derivados de la **organización del trabajo** (como el estrés o la fatiga mental)?",
@@ -258,7 +259,7 @@
                     "Seguridad en el Trabajo, al evitar accidentes.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "La <b>Psicosociología Aplicada</b> se enfoca en los riesgos relacionados con la organización, la carga mental, el estrés y el clima laboral (pág. 21)."
+                explanation: "La Psicosociología Aplicada se enfoca en los riesgos relacionados con la **organización, la carga mental, el estrés** y el clima laboral (pág. 21)."
             },
             {
                 question: "La salud laboral está íntimamente vinculada a:",
@@ -269,11 +270,35 @@
                     "La experiencia laboral previa del trabajador.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "La salud laboral está muy vinculada a las <b>condiciones de trabajo</b>, que son las circunstancias bajo las cuales se desarrolla la actividad laboral (pág. 3)."
+                explanation: "La salud laboral está muy vinculada a las **condiciones de trabajo**, que son las circunstancias bajo las cuales se desarrolla la actividad laboral (pág. 3)."
+            },
+            // NUEVA 1: PSÍQUICO
+            {
+                question: "El aspecto **psíquico** de la salud laboral está relacionado principalmente con:",
+                options: [
+                    "Las enfermedades causadas por agentes biológicos.",
+                    "El bienestar financiero y salarial.",
+                    "La **carga mental**, el estrés y la fatiga psicológica.",
+                    "La capacidad física para levantar pesos pesados.",
+                ],
+                correctAnswerIndex: 2,
+                explanation: "El aspecto **psíquico** de la salud se relaciona con el bienestar mental, el manejo de la **carga mental**, el estrés y la fatiga psicológica derivada de las tareas (pág. 3)."
+            },
+            // NUEVA 2: ENTORNO FÍSICO
+            {
+                question: "¿Cuál de los siguientes es un componente que engloba el **Entorno Físico** del centro de trabajo?",
+                options: [
+                    "El clima laboral y las relaciones con el supervisor.",
+                    "El ritmo de trabajo y la asignación de tareas.",
+                    "Las instalaciones, los locales y los equipos de trabajo.",
+                    "Los niveles de ruido y temperatura.",
+                ],
+                correctAnswerIndex: 2,
+                explanation: "Las Condiciones de Trabajo contemplan el entorno físico, que incluye **instalaciones, locales y equipos** (pág. 4)."
             },
 
             // ----------------------------------------------------
-            // CONCEPTOS CLAVE 2: PELIGRO, RIESGO Y DAÑO (11-20)
+            // CONCEPTOS CLAVE 2: PELIGRO, RIESGO Y DAÑO (11-20 + 2 NUEVAS)
             // ----------------------------------------------------
             {
                 question: "Según el PDF, ¿qué término se define como la **propiedad de algo para ocasionar daños**?",
@@ -284,7 +309,7 @@
                     "Accidente de Trabajo, por la acción violenta externa.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "El <b>Peligro</b> (o factor de riesgo) se define como la propiedad de algo para ocasionar daños. El <b>Riesgo</b> es la probabilidad de que esa capacidad se actualice (pág. 6)."
+                explanation: "El Peligro (o factor de riesgo) se define como la **propiedad de algo para ocasionar daños**. El **Riesgo** es la probabilidad de que esa capacidad se actualice (pág. 6)."
             },
             {
                 question: "¿Cuál es la **secuencia correcta** entre los conceptos de prevención?",
@@ -295,7 +320,7 @@
                     "Actualización del Riesgo $\\rightarrow$ Daño $\\rightarrow$ Factor de Riesgo.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "La secuencia es: <b>Condición peligrosa</b> (Factor de Riesgo) que lleva a la <b>Actualización de los riesgos</b> (el suceso) que resulta en <b>Daños a la salud</b> (pág. 8)."
+                explanation: "La secuencia es: **Condición peligrosa** (Factor de Riesgo) que lleva a la **Actualización de los riesgos** (el suceso) que resulta en **Daños a la salud** (pág. 8)."
             },
             {
                 question: "¿Qué término describe el **perjuicio que sufre el trabajador** en su salud o integridad como consecuencia de la materialización de un riesgo?",
@@ -306,7 +331,7 @@
                     "Infracción (la consecuencia legal).",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "El <b>Daño</b> es el perjuicio, lesión o alteración que sufre la persona en su salud o integridad como resultado de la materialización de un riesgo (pág. 6)."
+                explanation: "El Daño es el **perjuicio, lesión o alteración** que sufre la persona en su salud o integridad como resultado de la materialización de un riesgo (pág. 6)."
             },
             {
                 question: "La definición legal de **Accidente de Trabajo** exige que el daño sea originado por un trabajo...",
@@ -317,7 +342,7 @@
                     "Que se realice en el centro de trabajo.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "Para considerarse Accidente de Trabajo debe reunir el requisito de ser originado por un trabajo <b>por cuenta ajena</b> (pág. 10)."
+                explanation: "Para considerarse Accidente de Trabajo debe reunir el requisito de ser originado por un trabajo **por cuenta ajena** (pág. 10)."
             },
             {
                 question: "¿Qué es la **Enfermedad Profesional**?",
@@ -328,7 +353,7 @@
                     "Toda patología que se contraiga en el centro de trabajo por causas no traumáticas.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "La Enfermedad Profesional es aquella contraída como resultado de la exposición a un factor de riesgo en el trabajo y que <b>debe estar incluida en el cuadro legal de enfermedades profesionales</b> (pág. 11)."
+                explanation: "La Enfermedad Profesional es aquella contraída como resultado de la exposición a un factor de riesgo en el trabajo y que **debe estar incluida en el cuadro legal de enfermedades profesionales** (pág. 11)."
             },
             {
                 question: "El **Accidente 'In Itinere'** es el que ocurre:",
@@ -339,7 +364,7 @@
                     "Como consecuencia de una enfermedad común no relacionada con el trabajo.",
                 ],
                 correctAnswerIndex: 0,
-                explanation: "El accidente <b>In Itinere</b> es el que sufre el trabajador al ir o al volver del lugar de trabajo. Es una extensión legal del Accidente de Trabajo (pág. 10)."
+                explanation: "El accidente In Itinere es el que sufre el trabajador al **ir o al volver del lugar de trabajo**. Es una extensión legal del Accidente de Trabajo (pág. 10)."
             },
             {
                 question: "Un daño que se produce por la **acción violenta de una fuerza externa** es típicamente un/a:",
@@ -350,7 +375,7 @@
                     "Riesgo Psicosocial, por su impacto en la salud mental.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "El <b>Accidente de Trabajo</b> se caracteriza por ser una lesión corporal producida a causa o con ocasión del trabajo y generalmente por una acción violenta y súbita (pág. 10)."
+                explanation: "El Accidente de Trabajo se caracteriza por ser una lesión corporal producida a causa o con ocasión del trabajo y generalmente por una **acción violenta y súbita** (pág. 10)."
             },
             {
                 question: "Además de lesiones físicas, el término **Daño** incluye perjuicios a la salud como:",
@@ -361,7 +386,7 @@
                     "El riesgo de incendio en la oficina.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "El daño no solo es físico, sino que también incluye daños no traumáticos como la <b>fatiga, la insatisfacción y el envejecimiento prematuro</b> (pág. 6)."
+                explanation: "El daño no solo es físico, sino que también incluye daños no traumáticos como la **fatiga, la insatisfacción y el envejecimiento prematuro** (pág. 6)."
             },
             {
                 question: "La característica definitoria del **Riesgo Laboral** es la **probabilidad**. ¿De qué es la probabilidad?",
@@ -372,7 +397,7 @@
                     "De que el daño se clasifique legalmente como Enfermedad Profesional.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "El riesgo es la <b>probabilidad</b> de que el peligro (propiedad de dañar) se materialice y se convierta en un daño para la salud (pág. 6)."
+                explanation: "El riesgo es la **probabilidad** de que el peligro (propiedad de dañar) se materialice y se convierta en un daño para la salud (pág. 6)."
             },
             {
                 question: "Una enfermedad no traumática, como una dolencia de espalda que se agrava por el trabajo, se considera accidente de trabajo si:",
@@ -383,11 +408,35 @@
                     "Ocurre fuera del centro de trabajo.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "Las enfermedades no traumáticas que no son Enfermedad Profesional pueden ser consideradas Accidente de Trabajo si se prueba que son causadas <b>con ocasión del trabajo</b> (pág. 10)."
+                explanation: "Las enfermedades no traumáticas que no son Enfermedad Profesional pueden ser consideradas Accidente de Trabajo si se prueba que son causadas **con ocasión del trabajo** (pág. 10)."
+            },
+            // NUEVA 3: DAÑO/EP LENTO VS ACCIDENTE RÁPIDO
+            {
+                question: "¿Qué tipo de daño a la salud se caracteriza por su **manifestación lenta y progresiva**, resultado de una exposición continuada?",
+                options: [
+                    "El Accidente de Trabajo (manifestación súbita).",
+                    "El daño traumático (ej. fractura).",
+                    "La Enfermedad Profesional.",
+                    "El riesgo psicosocial (es una causa, no el daño).",
+                ],
+                correctAnswerIndex: 2,
+                explanation: "La Enfermedad Profesional y otros daños no traumáticos se manifiestan de forma **lenta y progresiva**, a diferencia del Accidente de Trabajo que es un suceso súbito y violento (pág. 10 y 11)."
+            },
+            // NUEVA 4: ACCIDENTE EN DESCANSO
+            {
+                question: "Un accidente que ocurre **durante un descanso o pausa** dentro de las instalaciones de la empresa, se considera legalmente un/a:",
+                options: [
+                    "Accidente no laboral, por no estar ejecutando la tarea principal.",
+                    "Accidente In Itinere.",
+                    "Accidente de Trabajo.",
+                    "Enfermedad Común agravada por el trabajo.",
+                ],
+                correctAnswerIndex: 2,
+                explanation: "Los sucesos que ocurren en el tiempo y lugar de trabajo, como durante un descanso o pausa dentro de la jornada, se presumen **Accidente de Trabajo** (pág. 10)."
             },
 
             // ----------------------------------------------------
-            // CONCEPTOS CLAVE 3: TÉCNICAS Y MEDIDAS PREVENTIVAS (21-30)
+            // CONCEPTOS CLAVE 3: TÉCNICAS Y MEDIDAS PREVENTIVAS (21-30 + 2 NUEVAS)
             // ----------------------------------------------------
             {
                 question: "¿Qué disciplina preventiva tiene como finalidad **adaptar el entorno de trabajo a las exigencias anatómicas, fisiológicas y psicológicas** del trabajador?",
@@ -398,7 +447,7 @@
                     "Ergonomía.",
                 ],
                 correctAnswerIndex: 3,
-                explanation: "La <b>Ergonomía</b> busca adaptar el trabajo a la persona para lograr la máxima seguridad, eficiencia y bienestar (pág. 21)."
+                explanation: "La Ergonomía busca **adaptar el trabajo a la persona** para lograr la máxima seguridad, eficiencia y bienestar (pág. 21)."
             },
             {
                 question: "La disciplina preventiva cuyo objetivo es **evitar los accidentes de trabajo** mediante la detección y corrección de los riesgos se denomina:",
@@ -409,7 +458,7 @@
                     "Psicosociología Aplicada, por la organización del trabajo.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "La <b>Seguridad en el Trabajo</b> es el conjunto de técnicas que tienen por objeto evitar los accidentes de trabajo (pág. 20)."
+                explanation: "La Seguridad en el Trabajo es el conjunto de técnicas que tienen por objeto **evitar los accidentes de trabajo** (pág. 20)."
             },
             {
                 question: "¿Qué disciplina se encarga de la **prevención de Enfermedades Profesionales** mediante la identificación, evaluación y control de contaminantes en el ambiente laboral?",
@@ -420,7 +469,7 @@
                     "Medicina del Trabajo, al diagnosticar las enfermedades.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "La <b>Higiene Industrial</b> se enfoca en los contaminantes del ambiente de trabajo (físicos, químicos, biológicos) para evitar que causen enfermedades profesionales (pág. 20)."
+                explanation: "La Higiene Industrial se enfoca en los **contaminantes del ambiente de trabajo** (físicos, químicos, biológicos) para evitar que causen enfermedades profesionales (pág. 20)."
             },
             {
                 question: "La **Medicina del Trabajo** tiene como finalidad principal:",
@@ -431,7 +480,7 @@
                     "Diseñar los sistemas de protección colectiva e individual.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "La <b>Medicina del Trabajo</b> se centra en la vigilancia de la salud, incluyendo los exámenes médicos y la promoción de la salud (pág. 21)."
+                explanation: "La Medicina del Trabajo se centra en la **vigilancia de la salud**, incluyendo los exámenes médicos y la promoción de la salud (pág. 21)."
             },
             {
                 question: "¿Qué tipo de medida es la instalación de **barandillas, redes de seguridad o sistemas de ventilación**?",
@@ -442,7 +491,7 @@
                     "Medida de Organización del Trabajo (por ser un procedimiento).",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "Las <b>Medidas de Protección Colectiva</b> protegen a un grupo de personas o un área de trabajo contra los riesgos, a diferencia de un casco o guantes que son individuales (pág. 19)."
+                explanation: "Las Medidas de Protección Colectiva **protegen a un grupo de personas o un área** de trabajo contra los riesgos, a diferencia de un casco o guantes que son individuales (pág. 19)."
             },
             {
                 question: "La actuación que se centra en **eliminar el peligro o reducir su potencialidad** antes de que el riesgo exista se conoce como:",
@@ -453,7 +502,7 @@
                     "Vigilancia de la Salud (por ser un control).",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "Las <b>Medidas de Prevención</b> son aquellas que buscan evitar el riesgo actuando sobre el foco del peligro (pág. 19)."
+                explanation: "Las Medidas de Prevención son aquellas que buscan **evitar el riesgo actuando sobre el foco del peligro** (pág. 19)."
             },
             {
                 question: "La **Psicosociología Aplicada** se encarga del análisis de factores como:",
@@ -464,7 +513,7 @@
                     "Los límites de exposición a contaminantes biológicos.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "La <b>Psicosociología Aplicada</b> estudia los factores psicosociales que afectan al bienestar y la salud mental del trabajador (pág. 21)."
+                explanation: "La Psicosociología Aplicada estudia los **factores psicosociales** que afectan al bienestar y la salud mental del trabajador (pág. 21)."
             },
             {
                 question: "Un **casco de seguridad** o unos **guantes de protección** son ejemplos de:",
@@ -475,7 +524,7 @@
                     "Medidas de Emergencia y primeros auxilios.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "Son <b>Equipos de Protección Individual (EPI)</b> porque protegen a un solo trabajador (pág. 19)."
+                explanation: "Son Equipos de Protección Individual (EPI) porque protegen a un solo trabajador (pág. 19)."
             },
             {
                 question: "¿Cuál es el **orden de prioridad** en la aplicación de las medidas de seguridad según la LPRL?",
@@ -486,7 +535,7 @@
                     "Medidas de Organización $\\rightarrow$ Medidas de Prevención $\\rightarrow$ EPIs.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "La jerarquía es: 1. <b>Prevención</b> (eliminar/reducir riesgo), 2. <b>Protección Colectiva</b> (barreras), 3. <b>Protección Individual</b> (EPIs) (pág. 19)."
+                explanation: "La jerarquía es: 1. **Prevención** (eliminar/reducir riesgo), 2. **Protección Colectiva** (barreras), 3. **Protección Individual** (EPIs) (pág. 19)."
             },
             {
                 question: "El objetivo de la **Higiene Industrial** es la prevención de:",
@@ -497,11 +546,35 @@
                     "Riesgos de incendio y explosión.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "La Higiene Industrial se enfoca en los contaminantes ambientales (químicos, físicos, biológicos) para prevenir las <b>Enfermedades Profesionales</b> (pág. 20)."
+                explanation: "La Higiene Industrial se enfoca en los contaminantes ambientales (químicos, físicos, biológicos) para prevenir las **Enfermedades Profesionales** (pág. 20)."
+            },
+            // NUEVA 5: FOCO DE SEGURIDAD EN EL TRABAJO
+            {
+                question: "La **Seguridad en el Trabajo** es la técnica preventiva que actúa principalmente sobre:",
+                options: [
+                    "El ambiente de trabajo y los contaminantes.",
+                    "La carga mental del trabajador.",
+                    "Las **máquinas, equipos, instalaciones y materiales**.",
+                    "El estado de salud del trabajador.",
+                ],
+                correctAnswerIndex: 2,
+                explanation: "La Seguridad en el Trabajo se centra en el **diseño, instalación y uso de máquinas, equipos y materiales** para evitar los riesgos de accidente (pág. 20)."
+            },
+            // NUEVA 6: PRIMERA FASE DE HIGIENE INDUSTRIAL
+            {
+                question: "¿Cuál es la **primera fase** de actuación de la Higiene Industrial en relación con un contaminante?",
+                options: [
+                    "La fase de control o corrección (última fase).",
+                    "La fase de **identificación** o estudio del contaminante.",
+                    "La fase de diagnóstico médico de la enfermedad.",
+                    "La fase de diseño ergonómico.",
+                ],
+                correctAnswerIndex: 1,
+                explanation: "Las fases de la Higiene Industrial son: **Identificación**, Medición/Evaluación y Control/Corrección (pág. 20)."
             },
 
             // ----------------------------------------------------
-            // CONCEPTOS CLAVE 4: LPRL Y PRINCIPIOS DE LA ACCIÓN PREVENTIVA (31-40)
+            // CONCEPTOS CLAVE 4: LPRL Y PRINCIPIOS DE LA ACCIÓN PREVENTIVA (31-40 + 2 NUEVAS)
             // ----------------------------------------------------
             {
                 question: "El eje de la regulación de la Prevención de Riesgos Laborales en España lo establece la Ley 31/1995 de 8 de noviembre, conocida como:",
@@ -512,7 +585,7 @@
                     "Reglamento de los Servicios de Prevención (RD 39/1997).",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "La regulación principal es la <b>Ley 31/1995, de 8 de noviembre, de Prevención de Riesgos Laborales (LPRL)</b> (pág. 22)."
+                explanation: "La regulación principal es la **Ley 31/1995**, de 8 de noviembre, de Prevención de Riesgos Laborales (LPRL) (pág. 22)."
             },
             {
                 question: "Uno de los principios de la acción preventiva es **Sustituir aquello que sea peligroso por lo que implique poco o ningún peligro**. ¿A qué hace referencia?",
@@ -523,7 +596,7 @@
                     "Al principio de tener en cuenta la evolución de la técnica.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "El principio es <b>'Combatir los riesgos en su origen'</b>, que se ejecuta mediante la sustitución de lo peligroso por lo que no lo es (pág. 25)."
+                explanation: "El principio es **'Combatir los riesgos en su origen'**, que se ejecuta mediante la sustitución de lo peligroso por lo que no lo es (pág. 25)."
             },
             {
                 question: "¿Qué principio de la acción preventiva de la empresa se relaciona con la idea de la **mejora continua**?",
@@ -534,7 +607,7 @@
                     "Adoptar medidas de protección colectiva.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "El principio de <b>Tener en cuenta la evolución de la técnica</b> implica que debe actuarse con la idea de la <b>mejora continua</b> de la acción preventiva (pág. 25)."
+                explanation: "El principio de **Tener en cuenta la evolución de la técnica** implica que debe actuarse con la idea de la **mejora continua** de la acción preventiva (pág. 25)."
             },
             {
                 question: "En las medidas preventivas, el principio de la LPRL establece que se debe **anteponer** la:",
@@ -545,7 +618,7 @@
                     "La vigilancia a la planificación.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "Se debe <b>Adoptar medidas que antepongan la protección colectiva a la individual</b> (pág. 26)."
+                explanation: "Se debe **Adoptar medidas que antepongan la protección colectiva a la individual** (pág. 26)."
             },
             {
                 question: "Según la LPRL, ¿cuál es el primer paso en la acción preventiva de la empresa?",
@@ -556,7 +629,7 @@
                     "La entrega de EPIs y formación.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "El documento indica la secuencia correcta es que se deben <b>evaluar los riesgos</b> que no se puedan evitar, siendo este el primer paso operativo (pág. 24)."
+                explanation: "El documento indica la secuencia correcta es que se deben **evaluar los riesgos** que no se puedan evitar, siendo este el primer paso operativo (pág. 24)."
             },
             {
                 question: "¿Qué principio de la acción preventiva se relaciona directamente con la **Ergonomía**?",
@@ -567,7 +640,7 @@
                     "Planificar la prevención.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "El principio fundamental es <b>'Adaptar el trabajo a la persona'</b> en lo que respecta al diseño de los puestos de trabajo, equipos y métodos (pág. 25)."
+                explanation: "El principio fundamental es **'Adaptar el trabajo a la persona'** en lo que respecta al diseño de los puestos de trabajo, equipos y métodos (pág. 25)."
             },
             {
                 question: "Una vez realizada la evaluación inicial de riesgos, ¿qué principio de la LPRL exige establecer las medidas de protección y prevención necesarias?",
@@ -578,7 +651,7 @@
                     "Evitar los riesgos (principio fundamental).",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "La <b>Planificación de la Prevención</b> es el proceso que sigue a la evaluación, estableciendo los plazos, recursos y responsables para ejecutar las medidas correctoras (pág. 25)."
+                explanation: "La Planificación de la Prevención es el proceso que sigue a la evaluación, estableciendo los **plazos, recursos y responsables** para ejecutar las medidas correctoras (pág. 25)."
             },
             {
                 question: "El principio de **Informar, Formar y Consultar** a los trabajadores es fundamental para:",
@@ -589,7 +662,7 @@
                     "Simplificar la gestión documental de la prevención.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "La LPRL establece la obligatoriedad de <b>Informar, Formar y Consultar</b> para garantizar la participación de los trabajadores en las medidas preventivas (pág. 26)."
+                explanation: "La LPRL establece la obligatoriedad de **Informar, Formar y Consultar** para garantizar la participación de los trabajadores en las medidas preventivas (pág. 26)."
             },
             {
                 question: "¿Qué se debe tener en cuenta al aplicar el principio de **'Adaptar el trabajo a la persona'**?",
@@ -600,22 +673,46 @@
                     "La disponibilidad económica de la empresa para la inversión.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "Este principio se centra en el <b>diseño de los puestos de trabajo, la elección de equipos y la adaptación de los métodos de trabajo</b> a las características individuales del trabajador (pág. 25)."
+                explanation: "Este principio se centra en el **diseño de los puestos de trabajo, la elección de equipos y la adaptación de los métodos de trabajo** a las características individuales del trabajador (pág. 25)."
             },
             {
                 question: "El principio de **'Evitar los riesgos'** implica:",
                 options: [
-                    "Minimizar sus consecuencias una vez producidos.",
+                    "Minimizar sus consecuencias una vez producidas.",
                     "La aplicación de la protección colectiva antes que la individual.",
                     "La eliminación total de cualquier posibilidad de daño.",
                     "La transferencia de la responsabilidad de la gestión preventiva.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "Evitar los riesgos, si es posible, es el principio de máxima jerarquía. Significa la <b>eliminación del peligro</b> o de la exposición a este (pág. 24)."
+                explanation: "Evitar los riesgos, si es posible, es el principio de máxima jerarquía. Significa la **eliminación del peligro** o de la exposición a este (pág. 24)."
+            },
+            // NUEVA 7: PLANIFICACIÓN (PLAZOS)
+            {
+                question: "El principio de **Planificar la prevención** exige a la empresa que establezca y defina:",
+                options: [
+                    "Únicamente los objetivos de reducción de la siniestralidad.",
+                    "Los **plazos, los recursos y los responsables** de la ejecución de las medidas.",
+                    "Las sanciones aplicables por el incumplimiento de las normas.",
+                    "La periodicidad de la Vigilancia de la Salud de forma unilateral.",
+                ],
+                correctAnswerIndex: 1,
+                explanation: "La planificación es esencial para la gestión e incluye definir **plazos, recursos y responsables** para la aplicación y seguimiento de las medidas preventivas (pág. 25)."
+            },
+            // NUEVA 8: CONSULTA Y PARTICIPACIÓN
+            {
+                question: "¿Qué acción se debe llevar a cabo para cumplir con el principio de **Consulta y Participación** de los trabajadores?",
+                options: [
+                    "Realizar exámenes de salud sin previo aviso.",
+                    "Negociar los salarios y beneficios sociales.",
+                    "Promover la elección de los **Delegados de Prevención** y consultarles sobre la planificación.",
+                    "Asignar responsabilidades preventivas a todo el personal.",
+                ],
+                correctAnswerIndex: 2,
+                explanation: "El principio de Consulta y Participación se concreta en la participación de los trabajadores, principalmente a través de sus **Delegados de Prevención**, en la planificación y ejecución de la acción preventiva (pág. 26)."
             },
 
             // ----------------------------------------------------
-            // CONCEPTOS CLAVE 5: DERECHOS Y OBLIGACIONES DEL TRABAJADOR (41-50)
+            // CONCEPTOS CLAVE 5: DERECHOS Y OBLIGACIONES DEL TRABAJADOR (41-50 + 2 NUEVAS)
             // ----------------------------------------------------
             {
                 question: "Según la LPRL, ¿cuál es un **Derecho** específico de las trabajadoras y trabajadores?",
@@ -626,7 +723,7 @@
                     "Determinar la periodicidad de su Vigilancia de la Salud.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "Uno de los derechos fundamentales es el de <b>interrumpir o abandonar el puesto de trabajo si hay un riesgo grave e inminente</b> (pág. 26)."
+                explanation: "Uno de los derechos fundamentales es el de **interrumpir o abandonar el puesto de trabajo si hay un riesgo grave e inminente** (pág. 26)."
             },
             {
                 question: "¿Qué deben hacer las trabajadoras y trabajadores inmediatamente si observan una anomalía o deficiencia en materia preventiva?",
@@ -637,7 +734,7 @@
                     "Solicitar la Evaluación de Riesgos completa del puesto.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "Es una <b>Obligación</b> del trabajador: <b>Informar inmediatamente a las instancias superiores de cualquier anomalía</b> que se produzca (pág. 27)."
+                explanation: "Es una **Obligación** del trabajador: **Informar inmediatamente a las instancias superiores de cualquier anomalía** que se produzca (pág. 27)."
             },
             {
                 question: "Es un derecho del trabajador **Exigir que la actuación de la empresa se adapte** a las circunstancias especiales de:",
@@ -648,7 +745,7 @@
                     "Personal directivo y gerencial de la empresa.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "Este derecho aplica a <b>mujeres embarazadas, menores y de personas con especial vulnerabilidad</b> (pág. 26)."
+                explanation: "Este derecho aplica a **mujeres embarazadas, menores y de personas con especial vulnerabilidad** (pág. 26)."
             },
             {
                 question: "Una **Obligación** del trabajador en materia preventiva es:",
@@ -659,7 +756,7 @@
                     "Asumir el coste de los EPIs extraviados o dañados.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "Los trabajadores tienen la obligación de <b>Cooperar con la empresa para que se puedan garantizar unas condiciones de trabajo seguras</b> (pág. 27)."
+                explanation: "Los trabajadores tienen la obligación de **Cooperar con la empresa** para que se puedan garantizar unas condiciones de trabajo seguras (pág. 27)."
             },
             {
                 question: "¿Qué característica debe tener la **Información y Formación** que el trabajador tiene derecho a recibir por parte de la empresa?",
@@ -670,7 +767,7 @@
                     "Debe durar al menos 40 horas.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "El trabajador tiene derecho a recibir información y formación <b>gratuita</b> sobre los riesgos que conlleva su puesto de trabajo (pág. 26)."
+                explanation: "El trabajador tiene derecho a recibir información y formación **gratuita** sobre los riesgos que conlleva su puesto de trabajo (pág. 26)."
             },
             {
                 question: "¿Qué ocurre si un trabajador observa un riesgo grave e inminente en su puesto de trabajo?",
@@ -681,7 +778,7 @@
                     "Solo puede avisar a la Inspección de Trabajo.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "Es un derecho del trabajador el <b>Interrumpir o abandonar el puesto de trabajo si hay un riesgo grave e inminente</b> (pág. 26)."
+                explanation: "Es un derecho del trabajador el **Interrumpir o abandonar el puesto de trabajo si hay un riesgo grave e inminente** (pág. 26)."
             },
             {
                 question: "Los **Equipos de Protección Individual (EPI)** se utilizan cuando:",
@@ -692,7 +789,7 @@
                     "El coste de la protección colectiva es excesivamente alto.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "Los EPIs son el último recurso. El principio de la LPRL es anteponer la protección colectiva a la individual. Los EPIs se usan cuando <b>no es posible aplicar medidas de protección colectiva eficaces</b>."
+                explanation: "Los EPIs son el último recurso. El principio de la LPRL es anteponer la protección colectiva a la individual. Los EPIs se usan cuando **no es posible aplicar medidas de protección colectiva eficaces**."
             },
             {
                 question: "El derecho a la **Vigilancia de la Salud** por parte de la empresa, ¿requiere el consentimiento del trabajador?",
@@ -703,7 +800,7 @@
                     "Solo si la empresa paga los exámenes médicos.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "La vigilancia de la salud es voluntaria, es un derecho al que el trabajador puede renunciar, <b>salvo excepciones específicas</b> (como riesgo para sí mismo o terceros) donde la Ley puede hacerlo obligatorio."
+                explanation: "La vigilancia de la salud es voluntaria, es un derecho al que el trabajador puede renunciar, **salvo excepciones específicas** (como riesgo para sí mismo o terceros) donde la Ley puede hacerlo obligatorio."
             },
             {
                 question: "¿Cuál de las siguientes es una **Obligación** directa del trabajador?",
@@ -714,7 +811,7 @@
                     "Recurrir a la Inspección de Trabajo.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "El trabajador tiene la obligación de <b>utilizar correctamente los medios y equipos de trabajo</b>, incluyendo máquinas, aparatos, herramientas y sustancias peligrosas (pág. 27)."
+                explanation: "El trabajador tiene la obligación de **utilizar correctamente los medios y equipos de trabajo**, incluyendo máquinas, aparatos, herramientas y sustancias peligrosas (pág. 27)."
             },
             {
                 question: "El derecho a la **Información** debe proporcionarse sobre:",
@@ -725,10 +822,34 @@
                     "Los resultados de la Vigilancia de la Salud de los compañeros.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "El trabajador tiene derecho a ser informado sobre los <b>riesgos específicos</b> que afecten a su puesto, las <b>medidas preventivas y de protección</b> a adoptar, y las <b>medidas de emergencia</b> (pág. 26)."
+                explanation: "El trabajador tiene derecho a ser informado sobre los **riesgos específicos** que afecten a su puesto, las **medidas preventivas y de protección** a adoptar, y las **medidas de emergencia** (pág. 26)."
+            },
+            // NUEVA 9: VIGILANCIA VOLUNTARIA EXCEPCIÓN
+            {
+                question: "La Vigilancia de la Salud es voluntaria para el trabajador, excepto cuando su realización es imprescindible para:",
+                options: [
+                    "Aumentar la productividad de la empresa.",
+                    "Verificar el estado de salud de los compañeros.",
+                    "Evaluar si su estado puede constituir un **peligro para sí mismo o para terceros**.",
+                    "Obtener una bonificación económica.",
+                ],
+                correctAnswerIndex: 2,
+                explanation: "La excepción más importante a la voluntariedad de la Vigilancia de la Salud es cuando el estado de salud del trabajador pueda constituir un **peligro para él mismo, para los demás o para otras personas** (pág. 26)."
+            },
+            // NUEVA 10: OBLIGACIÓN DISPOSITIVOS
+            {
+                question: "Es una obligación del trabajador **no poner fuera de funcionamiento** y utilizar correctamente los:",
+                options: [
+                    "Equipos informáticos personales.",
+                    "Dispositivos de seguridad y protección.",
+                    "Documentos internos de la empresa.",
+                    "Vehículos de transporte público para ir al trabajo.",
+                ],
+                correctAnswerIndex: 1,
+                explanation: "El trabajador tiene la obligación de **utilizar correctamente y no poner fuera de funcionamiento los dispositivos de seguridad** (pág. 27)."
             },
 
-            // Preguntas adicionales (51-70)
+            // Preguntas adicionales (51-70) - Mantenidas para completar el total de 80
             {
                 question: "¿Qué tipo de medidas buscan **evitar el riesgo actuando sobre el foco del peligro**?",
                 options: [
@@ -738,7 +859,7 @@
                     "Medidas de Emergencia, por la acción inmediata.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "Las <b>Medidas de Prevención</b> actúan sobre el origen del riesgo o peligro para evitar su aparición (pág. 19)."
+                explanation: "Las Medidas de Prevención actúan sobre el origen del riesgo o peligro para **evitar su aparición** (pág. 19)."
             },
             {
                 question: "La Ley de Prevención de Riesgos Laborales (LPRL) es la ley fundamental en España sobre la materia. ¿De qué año es?",
@@ -749,7 +870,7 @@
                     "2005.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "La LPRL es la Ley <b>31/1995</b> de 8 de noviembre (pág. 22)."
+                explanation: "La LPRL es la Ley **31/1995** de 8 de noviembre (pág. 22)."
             },
             {
                 question: "La **Evaluación de Riesgos** es el paso inicial que se debe realizar antes de:",
@@ -760,7 +881,7 @@
                     "La firma de un nuevo contrato.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "La LPRL establece que primero se deben <b>evaluar los riesgos</b> que no se puedan evitar, y luego planificar la aplicación de medidas (pág. 24)."
+                explanation: "La LPRL establece que primero se deben **evaluar los riesgos** que no se puedan evitar, y luego planificar la aplicación de medidas (pág. 24)."
             },
             {
                 question: "¿Qué principio de la acción preventiva hace referencia a la necesidad de **evitar la monotonía** en las tareas?",
@@ -768,10 +889,10 @@
                     "Planificar la prevención.",
                     "Tener en cuenta la evolución de la técnica.",
                     "Adaptar el trabajo a la persona (especialmente en el diseño de métodos).",
-                    "Sustituir lo peligroso por lo que implique poco o ningún peligro.",
+                    "Sustituir aquello que sea peligroso por lo que implique poco o ningún peligro.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "El principio de <b>Adaptar el trabajo a la persona</b> incluye el diseño de métodos de trabajo y producción, con miras, entre otras cosas, a atenuar el trabajo monótono y repetitivo (pág. 25)."
+                explanation: "El principio de **Adaptar el trabajo a la persona** incluye el diseño de métodos de trabajo y producción, con miras, entre otras cosas, a atenuar el trabajo monótono y repetitivo."
             },
             {
                 question: "Una enfermedad no traumática, como una dolencia de espalda que se agrava por el trabajo, se considera legalmente un/a:",
@@ -782,7 +903,7 @@
                     "Daño no traumático de origen laboral.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "Las enfermedades no traumáticas que se contraigan con ocasión del trabajo, siempre que no sean Enfermedad Profesional, se consideran <b>Accidente de Trabajo</b> (pág. 10)."
+                explanation: "Las enfermedades no traumáticas que se contraigan con ocasión del trabajo, siempre que no sean Enfermedad Profesional, se consideran **Accidente de Trabajo** (pág. 10)."
             },
             {
                 question: "¿Qué significa el término **Vigilancia de la Salud**?",
@@ -793,7 +914,7 @@
                     "El control de la calidad de la gestión preventiva.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "La <b>Vigilancia de la Salud</b> se refiere al seguimiento periódico del estado de salud de los trabajadores, generalmente mediante exámenes médicos (pág. 21)."
+                explanation: "La Vigilancia de la Salud se refiere al **seguimiento periódico del estado de salud** de los trabajadores, generalmente mediante exámenes médicos (pág. 21)."
             },
             {
                 question: "Si la Inspección de Trabajo detecta condiciones laborales deficientes, el trabajador tiene derecho a:",
@@ -804,7 +925,7 @@
                     "Decidir el tipo de EPIs a usar.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "El trabajador tiene el derecho de <b>recurrir a la Inspección de Trabajo</b> si observa condiciones laborales deficientes (pág. 26)."
+                explanation: "El trabajador tiene el derecho de **recurrir a la Inspección de Trabajo** si observa condiciones laborales deficientes (pág. 26)."
             },
             {
                 question: "¿Qué técnica preventiva se preocupa por la **concentración de contaminantes** y el **tiempo de exposición** a ellos?",
@@ -815,7 +936,7 @@
                     "Higiene Industrial.",
                 ],
                 correctAnswerIndex: 3,
-                explanation: "La <b>Higiene Industrial</b> se basa en la identificación y evaluación de contaminantes, lo que incluye medir su concentración y el tiempo de exposición (pág. 20)."
+                explanation: "La Higiene Industrial se basa en la identificación y evaluación de contaminantes, lo que incluye medir su **concentración y el tiempo de exposición** (pág. 20)."
             },
             {
                 question: "Los daños a la salud que pueden ser clasificados como **patologías no traumáticas** incluyen:",
@@ -826,7 +947,7 @@
                     "Ruido y vibraciones (contaminantes ambientales).",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "Los daños no traumáticos son aquellos que se producen lentamente, como la <b>fatiga, la insatisfacción laboral y el envejecimiento prematuro</b> (pág. 6)."
+                explanation: "Los daños no traumáticos son aquellos que se producen lentamente, como la **fatiga, la insatisfacción laboral y el envejecimiento prematuro** (pág. 6)."
             },
             {
                 question: "La obligación de **usar correctamente las máquinas, aparatos y herramientas** recae en:",
@@ -837,7 +958,7 @@
                     "El técnico de prevención solamente.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "Es una <b>Obligación</b> del trabajador el <b>utilizar correctamente los medios y equipos de trabajo</b> (pág. 27)."
+                explanation: "Es una **Obligación** del trabajador el **utilizar correctamente los medios y equipos de trabajo** (pág. 27)."
             },
             {
                 question: "La **LPRL** establece el derecho fundamental del trabajador a la protección eficaz en materia de seguridad y salud en el trabajo, que se concreta en:",
@@ -848,7 +969,7 @@
                     "La obligación de trabajar horas extras para compensar riesgos.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "El derecho a la protección se traduce en el <b>deber del empresario de garantizar la seguridad y salud</b> (pág. 24)."
+                explanation: "El derecho a la protección se traduce en el **deber del empresario de garantizar la seguridad y salud** (pág. 24)."
             },
             {
                 question: "Una **caída al mismo nivel** es un riesgo cubierto principalmente por la disciplina de:",
@@ -859,7 +980,7 @@
                     "Medicina del Trabajo, por la aptitud del trabajador.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "La <b>Seguridad en el Trabajo</b> se enfoca en las condiciones materiales de trabajo para evitar accidentes, como caídas, golpes o atrapamientos (pág. 20)."
+                explanation: "La Seguridad en el Trabajo se enfoca en las **condiciones materiales de trabajo** para evitar accidentes, como caídas, golpes o atrapamientos (pág. 20)."
             },
             {
                 question: "El principio de la acción preventiva de **Dar las instrucciones adecuadas** se refiere a:",
@@ -870,7 +991,7 @@
                     "La rotación de personal para evitar la monotonía.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "Este principio se relaciona con la <b>información y formación</b> a los trabajadores sobre los riesgos y las medidas a adoptar (pág. 26)."
+                explanation: "Este principio se relaciona con la **información y formación** a los trabajadores sobre los riesgos y las medidas a adoptar (pág. 26)."
             },
             {
                 question: "¿Qué es un **factor de riesgo** en el contexto de PRL?",
@@ -881,7 +1002,7 @@
                     "La normativa legal aplicable a un sector.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "El <b>Factor de Riesgo</b> es un sinónimo de <b>Peligro</b>, es decir, la propiedad de algo para ocasionar daños (pág. 6)."
+                explanation: "El Factor de Riesgo es un sinónimo de **Peligro**, es decir, la propiedad de algo para ocasionar daños (pág. 6)."
             },
             {
                 question: "Si el empresario tiene que elegir entre dos máquinas con funciones similares, debe aplicar el principio de:",
@@ -892,7 +1013,7 @@
                     "Integrar la prevención.",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "Este principio se aplica en la elección de equipos, optando siempre por el que minimice el riesgo (pág. 25)."
+                explanation: "Este principio se aplica en la elección de equipos, optando siempre por el que **minimice el riesgo** (pág. 25)."
             },
             {
                 question: "¿Qué tipo de medida es la **entrega de mascarillas FFP2** a los trabajadores?",
@@ -903,7 +1024,7 @@
                     "Medida de Organización (por ser un procedimiento de uso).",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "Una mascarilla es un <b>Equipo de Protección Individual (EPI)</b>, ya que protege a un único trabajador (pág. 19)."
+                explanation: "Una mascarilla es un **Equipo de Protección Individual (EPI)**, ya que protege a un único trabajador (pág. 19)."
             },
             {
                 question: "Los factores relativos a la **Organización del Trabajo** incluyen:",
@@ -914,7 +1035,7 @@
                     "Las relaciones interpersonales (ambiente laboral).",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "La <b>Organización y ejecución del trabajo</b> incluye el ritmo, la monotonía, y la carga de trabajo (pág. 4)."
+                explanation: "La Organización y ejecución del trabajo incluye el **ritmo, la monotonía, y la carga de trabajo** (pág. 4)."
             },
             {
                 question: "El concepto de salud no solo incluye el aspecto biológico, sino también el psíquico y:",
@@ -925,7 +1046,7 @@
                     "El técnico (relacionado con las máquinas).",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "La salud se entiende desde la perspectiva <b>bio-psico-social</b> (pág. 3)."
+                explanation: "La salud se entiende desde la perspectiva **bio-psico-social** (pág. 3)."
             },
             {
                 question: "La principal característica de una **Enfermedad Profesional** es que debe ser:",
@@ -936,7 +1057,7 @@
                     "Ocurrir en el trayecto de casa al trabajo (Accidente in itinere).",
                 ],
                 correctAnswerIndex: 2,
-                explanation: "La característica legal clave es que debe estar <b>incluida en el cuadro legal</b> y ser consecuencia de la exposición a un factor de riesgo en el trabajo (pág. 11)."
+                explanation: "La característica legal clave es que debe estar **incluida en el cuadro legal** y ser consecuencia de la exposición a un factor de riesgo en el trabajo (pág. 11)."
             },
             {
                 question: "Si un trabajador es designado para realizar tareas de emergencia, tiene la **obligación** de:",
@@ -947,7 +1068,7 @@
                     "Modificar los procedimientos de seguridad.",
                 ],
                 correctAnswerIndex: 1,
-                explanation: "La obligación de <b>Utilizar correctamente las medidas y los dispositivos de seguridad</b> aplica a todos los trabajadores, especialmente a aquellos con funciones de emergencia (pág. 27)."
+                explanation: "La obligación de **Utilizar correctamente las medidas y los dispositivos de seguridad** aplica a todos los trabajadores, especialmente a aquellos con funciones de emergencia (pág. 27)."
             }
         ];
 
@@ -971,6 +1092,7 @@
 
         /**
          * Fisher-Yates (Knuth) Shuffle algorithm to randomize an array.
+         * @param {Array} array - The array to shuffle in place.
          */
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
@@ -983,7 +1105,7 @@
             // 1. Crear una copia del banco completo
             let tempQuizData = [...initialQuizData];
             
-            // 2. Mezclar el banco completo de preguntas (50)
+            // 2. Mezclar el banco completo de preguntas (80)
             shuffleArray(tempQuizData); 
 
             // 3. Seleccionar solo las primeras 10 preguntas para este test
