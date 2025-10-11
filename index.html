@@ -63,6 +63,11 @@
         .text-content b {
             font-weight: 700;
         }
+        .tab-button.active {
+            border-color: #06b6d4;
+            color: #06b6d4;
+            background-color: #e0f7fa; /* light cyan background */
+        }
     </style>
 </head>
 <body class="bg-primary-light font-sans min-h-screen flex flex-col">
@@ -77,57 +82,88 @@
         </div>
     </header>
 
-    <!-- Main Content -->
+    <!-- Main Content Wrapper -->
     <main class="flex-grow p-4 md:p-10">
-        <div id="quiz-container" class="max-w-4xl mx-auto bg-white p-6 md:p-10 rounded-2xl shadow-3xl transform -translate-y-4">
+        <div class="max-w-4xl mx-auto bg-white p-6 md:p-10 rounded-2xl shadow-3xl transform -translate-y-4">
             
-            <!-- Pantalla de Inicio (Ajustada a PLURAL) -->
-            <div id="start-screen">
-                <h2 class="text-3xl lg:text-4xl font-extrabold text-primary-dark mb-4 border-b pb-4 border-gray-200">¡Evaluación de Conceptos!</h2>
-                <!-- TEXTO EDITADO: Banco de 80 preguntas -->
-                <p class="mb-10 text-gray-700">Este test interactivo seleccionará <b>10 preguntas aleatorias</b> de un banco de <b>80 conceptos fundamentales</b> de la Unidad 1. ¡El orden de las preguntas y las respuestas es <b>aleatorio</b> en cada intento!</p>
-                <button onclick="startQuiz()" class="w-full bg-accent-teal hover:bg-cyan-600 text-white font-bold text-lg py-3.5 rounded-xl shadow-lg transition duration-200 transform hover:scale-[1.005] hover:shadow-xl">
-                    Comenzar el Desafío de 10 Preguntas
+            <!-- Tab Navigation -->
+            <div class="flex border-b border-gray-200 mb-6">
+                <button id="tab-test" onclick="changeTab('test')" class="tab-button active flex-1 py-3 px-4 text-sm font-medium border-b-2 border-transparent hover:border-accent-teal text-gray-700 hover:text-accent-teal transition duration-150 rounded-t-lg bg-gray-50/50">
+                    Test Interactivo
+                </button>
+                <button id="tab-bank" onclick="changeTab('bank')" class="tab-button flex-1 py-3 px-4 text-sm font-medium border-b-2 border-transparent hover:border-accent-teal text-gray-700 hover:text-accent-teal transition duration-150">
+                    Banco de Preguntas (80)
                 </button>
             </div>
 
-            <!-- Tarjeta de Pregunta -->
-            <div id="question-card" class="hidden">
-                <p class="text-sm text-gray-500 mb-4 font-semibold border-b pb-2" id="question-counter">Pregunta 1 de 10</p>
-                <h2 class="text-xl md:text-2xl font-bold text-gray-800 mb-8 text-content" id="question-text"></h2>
-
-                <div id="options-container" class="space-y-4">
-                    <!-- Options will be injected here -->
+            <!-- TAB CONTENT: Test Interactivo -->
+            <div id="content-test" class="tab-content">
+                <!-- Pantalla de Inicio -->
+                <div id="start-screen">
+                    <h2 class="text-3xl lg:text-4xl font-extrabold text-primary-dark mb-4 border-b pb-4 border-gray-200">¡Evaluación de Conceptos!</h2>
+                    <p class="mb-10 text-gray-700">Este test interactivo seleccionará <b>10 preguntas aleatorias</b> de un banco de <b>80 conceptos fundamentales</b> de la Unidad 1. ¡El orden de las preguntas y las respuestas es <b>aleatorio</b> en cada intento!</p>
+                    <button onclick="startQuiz()" class="w-full bg-accent-teal hover:bg-cyan-600 text-white font-bold text-lg py-3.5 rounded-xl shadow-lg transition duration-200 transform hover:scale-[1.005] hover:shadow-xl">
+                        Comenzar el Desafío de 10 Preguntas
+                    </button>
                 </div>
 
-                <!-- Caja de Explicación (Oculta inicialmente) -->
-                <div id="explanation-box" class="explanation-box mt-8 border-l-4 border-error-red bg-red-50 text-red-800 rounded-r-xl shadow-md">
-                    <p class="font-bold mb-3 text-red-900 flex items-center">
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        Explicación:
-                    </p>
-                    <p id="explanation-text" class="text-base text-content"></p>
+                <!-- Tarjeta de Pregunta -->
+                <div id="question-card" class="hidden">
+                    <p class="text-sm text-gray-500 mb-4 font-semibold border-b pb-2" id="question-counter">Pregunta 1 de 10</p>
+                    <h2 class="text-xl md:text-2xl font-bold text-gray-800 mb-8 text-content" id="question-text"></h2>
+
+                    <div id="options-container" class="space-y-4">
+                        <!-- Options will be injected here -->
+                    </div>
+
+                    <!-- Caja de Explicación (Oculta inicialmente) -->
+                    <div id="explanation-box" class="explanation-box mt-8 border-l-4 border-error-red bg-red-50 text-red-800 rounded-r-xl shadow-md">
+                        <p class="font-bold mb-3 text-red-900 flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Explicación:
+                        </p>
+                        <p id="explanation-text" class="text-base text-content"></p>
+                    </div>
+
+                    <!-- Botón de Siguiente/Continuar -->
+                    <button id="next-button" onclick="nextQuestion()" class="hidden w-full bg-accent-teal hover:bg-cyan-600 text-white font-bold text-lg py-3 rounded-xl mt-8 shadow-lg transition duration-150 transform hover:scale-[1.005]">
+                        Siguiente Pregunta
+                    </button>
                 </div>
 
-                <!-- Botón de Siguiente/Continuar -->
-                <button id="next-button" onclick="nextQuestion()" class="hidden w-full bg-accent-teal hover:bg-cyan-600 text-white font-bold text-lg py-3 rounded-xl mt-8 shadow-lg transition duration-150 transform hover:scale-[1.005]">
-                    Siguiente Pregunta
-                </button>
+                <!-- Pantalla de Resultados -->
+                <div id="result-screen" class="hidden p-6 md:p-10 border border-gray-200 rounded-xl">
+                    <div class="text-center">
+                        <h2 class="text-4xl font-extrabold text-primary-dark mb-4">¡Test Finalizado!</h2>
+                        <p class="text-xl text-gray-700 mb-8">Nuestra puntuación final es:</p>
+                        <div class="inline-block px-8 py-4 mb-10 rounded-full bg-primary-light border-4 border-success-green shadow-xl">
+                            <span id="final-score" class="font-extrabold text-success-green text-5xl"></span>
+                            <span class="text-gray-500 text-2xl" id="final-total">/ 10</span>
+                        </div>
+                        <p class="mb-10 text-lg text-gray-600" id="result-message"></p>
+                        <button onclick="startQuiz()" class="bg-accent-teal hover:bg-cyan-600 text-white font-bold text-lg py-3.5 px-8 rounded-xl shadow-lg transition duration-150">
+                            Volver a Intentar
+                        </button>
+                    </div>
+
+                    <hr class="my-8">
+
+                    <!-- Resumen Detallado de Respuestas -->
+                    <h3 class="text-2xl font-bold text-primary-dark mb-6">Resumen Detallado de la Sesión</h3>
+                    <div id="review-container" class="space-y-6">
+                        <!-- El historial del test se inyectará aquí -->
+                    </div>
+                </div>
             </div>
 
-            <!-- Pantalla de Resultados -->
-            <div id="result-screen" class="hidden text-center p-6 md:p-10">
-                <h2 class="text-4xl font-extrabold text-primary-dark mb-4">¡Test Finalizado!</h2>
-                <p class="text-xl text-gray-700 mb-8">Nuestra puntuación final es:</p>
-                <div class="inline-block px-8 py-4 mb-10 rounded-full bg-primary-light border-4 border-success-green shadow-xl">
-                     <span id="final-score" class="font-extrabold text-success-green text-5xl"></span>
-                     <span class="text-gray-500 text-2xl" id="final-total">/ 10</span>
+            <!-- TAB CONTENT: Banco de Preguntas Completo -->
+            <div id="content-bank" class="tab-content hidden">
+                <h2 class="text-3xl lg:text-4xl font-extrabold text-primary-dark mb-4 border-b pb-4 border-gray-200">Banco de Preguntas (80 Conceptos)</h2>
+                <p class="mb-6 text-gray-700">Utilice esta sección para repasar todos los conceptos clave de la Unidad 1. Las respuestas correctas están marcadas y se incluye la explicación.</p>
+                
+                <div id="bank-container" class="space-y-6">
+                    <!-- El banco de preguntas se inyectará aquí al cargar la pestaña -->
                 </div>
-               
-                <p class="mb-10 text-lg text-gray-600" id="result-message"></p>
-                <button onclick="startQuiz()" class="bg-accent-teal hover:bg-cyan-600 text-white font-bold text-lg py-3.5 px-8 rounded-xl shadow-lg transition duration-150">
-                    Volver a Intentar
-                </button>
             </div>
             
         </div>
@@ -140,6 +176,24 @@
     <script>
         // Define la cantidad de preguntas por test
         const QUESTIONS_PER_TEST = 10;
+        let quizData = []; // Preguntas seleccionadas para el test actual
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let answered = false;
+        let sessionHistory = []; // Para guardar las respuestas del usuario
+
+        // Referencias del DOM
+        const startScreen = document.getElementById('start-screen');
+        const questionCard = document.getElementById('question-card');
+        const resultScreen = document.getElementById('result-screen');
+        const questionCounter = document.getElementById('question-counter');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const scoreDisplay = document.getElementById('score-display');
+        const nextButton = document.getElementById('next-button');
+        const explanationBox = document.getElementById('explanation-box');
+        const explanationText = document.getElementById('explanation-text');
+        const finalTotalDisplay = document.getElementById('final-total');
 
         // Helper function to replace **text** with <b>text</b>
         function formatText(text) {
@@ -157,7 +211,7 @@
             }
         }
 
-        // Banco completo de 80 preguntas
+        // Banco completo de 80 preguntas (Mantenido y adaptado)
         const initialQuizData = [
             // ----------------------------------------------------
             // CONCEPTOS CLAVE 1: SALUD Y CONDICIONES DE TRABAJO (1-10 + 2 NUEVAS)
@@ -1061,50 +1115,90 @@
             }
         ];
 
-        let quizData = []; // Ahora solo contendrá las 10 preguntas seleccionadas
-        let currentQuestionIndex = 0;
-        let score = 0;
-        let answered = false;
-        
-        const questionCard = document.getElementById('question-card');
-        const startScreen = document.getElementById('start-screen');
-        const resultScreen = document.getElementById('result-screen');
-        const questionCounter = document.getElementById('question-counter');
-        const questionText = document.getElementById('question-text');
-        const optionsContainer = document.getElementById('options-container');
-        const scoreDisplay = document.getElementById('score-display');
-        const nextButton = document.getElementById('next-button');
-        const explanationBox = document.getElementById('explanation-box');
-        const explanationText = document.getElementById('explanation-text');
-        const finalTotalDisplay = document.getElementById('final-total');
 
+        function changeTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
 
-        /**
-         * Fisher-Yates (Knuth) Shuffle algorithm to randomize an array.
-         * @param {Array} array - The array to shuffle in place.
-         */
-        function shuffleArray(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+
+            // Cargar el banco de preguntas si se cambia a esa pestaña
+            if (tabName === 'bank') {
+                loadBankContent();
+            }
+            
+            // Si volvemos al test, mostramos la pantalla de inicio o la pregunta actual si el test está en curso
+            if (tabName === 'test') {
+                if (currentQuestionIndex > 0 && currentQuestionIndex < quizData.length && !resultScreen.classList.contains('hidden')) {
+                    // Si ya se terminó el test, mostramos la pantalla de resultados
+                    startScreen.classList.add('hidden');
+                    questionCard.classList.add('hidden');
+                    resultScreen.classList.remove('hidden');
+                } else if (currentQuestionIndex > 0 && currentQuestionIndex < quizData.length) {
+                    // Si el test está en curso, volvemos a la pregunta
+                    startScreen.classList.add('hidden');
+                    questionCard.classList.remove('hidden');
+                    resultScreen.classList.add('hidden');
+                } else {
+                    // Si no ha empezado, mostramos la pantalla de inicio
+                    startScreen.classList.remove('hidden');
+                    questionCard.classList.add('hidden');
+                    resultScreen.classList.add('hidden');
+                }
             }
         }
 
-        function startQuiz() {
-            // 1. Crear una copia del banco completo
-            let tempQuizData = [...initialQuizData];
-            
-            // 2. Mezclar el banco completo de preguntas (80)
-            shuffleArray(tempQuizData); 
+        function loadBankContent() {
+            const bankContainer = document.getElementById('bank-container');
+            bankContainer.innerHTML = ''; // Limpiar contenido anterior
 
-            // 3. Seleccionar solo las primeras 10 preguntas para este test
+            initialQuizData.forEach((item, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'border border-gray-200 p-5 rounded-xl shadow-sm bg-gray-50';
+                
+                let optionsHtml = '';
+                item.options.forEach((option, optIndex) => {
+                    const isCorrect = optIndex === item.correctAnswerIndex;
+                    const optionClass = isCorrect ? 'bg-green-100 border-green-400 text-green-800 font-semibold' : 'bg-white border-gray-300 text-gray-700';
+                    const icon = isCorrect ? '✅' : '—';
+
+                    optionsHtml += `
+                        <div class="flex items-start p-3 mt-2 border rounded-lg ${optionClass}">
+                            <span class="mr-3">${icon}</span>
+                            <span class="text-sm text-content">${formatText(option)}</span>
+                        </div>
+                    `;
+                });
+
+                questionElement.innerHTML = `
+                    <p class="text-sm font-semibold text-accent-teal mb-2">PREGUNTA ${index + 1} DE ${initialQuizData.length}</p>
+                    <h4 class="text-lg font-bold text-gray-800 mb-3 text-content">${formatText(item.question)}</h4>
+                    <div class="mb-4">${optionsHtml}</div>
+                    <div class="border-l-4 border-accent-teal bg-cyan-50 p-3 rounded-r-lg">
+                        <p class="font-bold text-cyan-800">Explicación Clave:</p>
+                        <p class="text-sm text-cyan-700 mt-1 text-content">${formatText(item.explanation)}</p>
+                    </div>
+                `;
+                bankContainer.appendChild(questionElement);
+            });
+        }
+
+
+        function startQuiz() {
+            let tempQuizData = [...initialQuizData];
+            shuffleArray(tempQuizData); 
             quizData = tempQuizData.slice(0, QUESTIONS_PER_TEST);
             
             currentQuestionIndex = 0;
             score = 0;
             answered = false;
+            sessionHistory = []; // Resetear el historial
             
-            // Actualizar la interfaz para reflejar el nuevo total (10)
             scoreDisplay.textContent = `Puntuación: ${score} / ${quizData.length}`;
             finalTotalDisplay.textContent = `/ ${quizData.length}`;
             
@@ -1113,8 +1207,7 @@
             questionCard.classList.remove('hidden');
             nextButton.classList.add('hidden');
             explanationBox.classList.remove('show');
-            explanationBox.style.borderColor = '#ef4444'; // Reset to error-red
-            explanationBox.classList.remove('correct', 'incorrect');
+            explanationBox.style.borderColor = '#ef4444'; 
             
             loadQuestion();
         }
@@ -1129,23 +1222,22 @@
             answered = false;
             nextButton.classList.add('hidden');
             explanationBox.classList.remove('show');
-            explanationBox.classList.remove('incorrect');
-            explanationBox.style.borderColor = '#ef4444'; // Reset to error-red
+            explanationBox.style.borderColor = '#ef4444'; 
             
             questionCounter.textContent = `Pregunta ${currentQuestionIndex + 1} de ${quizData.length}`;
             questionText.innerHTML = formatText(currentQuestion.question);
             optionsContainer.innerHTML = '';
 
-            // 1. Crear un array de objetos con las opciones y la bandera de corrección
             const optionsWithFlags = currentQuestion.options.map((option, index) => ({
                 text: option,
                 isCorrect: index === currentQuestion.correctAnswerIndex,
             }));
 
-            // 2. Mezclar las opciones
+            // Guardar el mapeo original antes de mezclar las opciones para el historial
+            const originalOptions = [...optionsWithFlags];
+
             shuffleArray(optionsWithFlags);
 
-            // 3. Encontrar el nuevo índice de la respuesta correcta después de la mezcla
             const newCorrectIndex = optionsWithFlags.findIndex(opt => opt.isCorrect);
 
             optionsWithFlags.forEach((optionObj, index) => {
@@ -1153,55 +1245,58 @@
                 button.innerHTML = formatText(optionObj.text);
                 button.className = 'option-button w-full text-left p-4 md:p-5 border-2 rounded-lg bg-white text-gray-800 focus:outline-none transition duration-150';
                 
-                // 4. Pasar el nuevo índice correcto a la función de selección
-                button.onclick = () => selectOption(index, newCorrectIndex, button, currentQuestion.explanation);
+                button.onclick = () => selectOption(index, newCorrectIndex, button, currentQuestion, optionsWithFlags);
                 optionsContainer.appendChild(button);
             });
         }
 
-        function selectOption(selectedIndex, correctIndex, selectedButton, explanationTextContent) {
+        function selectOption(selectedIndex, correctIndex, selectedButton, questionObject, shuffledOptions) {
             if (answered) return;
             answered = true;
             
             const options = optionsContainer.querySelectorAll('button');
+            const isCorrect = selectedIndex === correctIndex;
 
             options.forEach((btn, index) => {
-                btn.onclick = null; // Desactivar clics
+                btn.onclick = null; 
 
-                // Verificar contra el ÍNDICE CORRECTO en el array MEZCLADO
                 if (index === correctIndex) {
                     btn.classList.add('correct', 'font-semibold');
                     btn.classList.remove('border-gray-300');
-                    btn.style.borderColor = '#10b981'; // success-green border
+                    btn.style.borderColor = '#10b981'; 
                 } else if (index === selectedIndex) {
-                    // La elección incorrecta del usuario
                     btn.classList.add('incorrect', 'font-semibold');
                     btn.classList.remove('border-gray-300');
-                    btn.style.borderColor = '#ef4444'; // error-red border
+                    btn.style.borderColor = '#ef4444'; 
                 } else {
-                    btn.classList.add('opacity-40'); // Opacidad para no seleccionadas
+                    btn.classList.add('opacity-40'); 
                 }
             });
 
-            if (selectedIndex === correctIndex) {
+            // Registrar la respuesta en el historial de la sesión
+            sessionHistory.push({
+                question: questionObject.question,
+                selectedOptionText: shuffledOptions[selectedIndex].text,
+                correctOptionText: shuffledOptions[correctIndex].text,
+                isCorrect: isCorrect,
+                explanation: questionObject.explanation
+            });
+
+
+            if (isCorrect) {
                 score++;
                 nextButton.classList.add('bg-success-green', 'hover:bg-emerald-600', 'shadow-green-500/50');
                 nextButton.classList.remove('bg-error-red', 'hover:bg-red-600', 'bg-accent-teal', 'hover:bg-cyan-600');
                 nextButton.textContent = "¡Correcto! Siguiente Pregunta";
                 nextButton.classList.remove('hidden');
-                
-                // Ocultar explicación si es correcta
                 explanationBox.classList.remove('show');
             } else {
-                // Cambio de color para continuar después del error
                 nextButton.classList.add('bg-accent-teal', 'hover:bg-cyan-600');
                 nextButton.classList.remove('bg-success-green', 'hover:bg-emerald-600', 'bg-error-red', 'hover:bg-red-600');
                 nextButton.textContent = "Continuar";
                 
-                // Mostrar explicación
-                explanationBox.classList.remove('border-error-red', 'bg-red-50', 'text-red-800');
-                explanationBox.classList.add('border-error-red', 'bg-red-50', 'text-red-800', 'show');
-                explanationText.innerHTML = formatText(explanationTextContent);
+                explanationBox.classList.add('show');
+                explanationText.innerHTML = formatText(questionObject.explanation);
                 nextButton.classList.remove('hidden');
             }
             
@@ -1219,7 +1314,8 @@
             
             const finalScoreElement = document.getElementById('final-score');
             const resultMessageElement = document.getElementById('result-message');
-            
+            const reviewContainer = document.getElementById('review-container');
+
             finalScoreElement.textContent = score;
 
             let message = "";
@@ -1237,15 +1333,58 @@
                 finalScoreElement.classList.remove('text-success-green', 'text-accent-teal');
             }
             resultMessageElement.textContent = message;
+
+            // Generar el resumen detallado
+            reviewContainer.innerHTML = '';
+            sessionHistory.forEach((item, index) => {
+                const isCorrect = item.isCorrect;
+                const statusIcon = isCorrect ? '✅' : '❌';
+                const statusColor = isCorrect ? 'border-success-green bg-green-50' : 'border-error-red bg-red-50';
+                const statusTitle = isCorrect ? 'Respuesta Correcta' : 'Respuesta Incorrecta';
+                const textColor = isCorrect ? 'text-green-800' : 'text-red-800';
+                
+                let reviewHtml = `
+                    <div class="border-2 p-4 rounded-xl shadow-md ${statusColor}">
+                        <h4 class="text-xl font-extrabold flex items-center mb-3 ${textColor}">
+                            ${statusIcon} Pregunta ${index + 1}: ${formatText(item.question)}
+                        </h4>
+                        
+                        <!-- Respuesta Correcta -->
+                        <div class="flex items-start mb-2 p-3 rounded-lg bg-green-100 border border-green-400 text-green-800">
+                            <span class="font-bold mr-3">Respuesta Correcta:</span>
+                            <span class="text-content">${formatText(item.correctOptionText)}</span>
+                        </div>
+                        
+                        <!-- Respuesta del Usuario (solo si es incorrecta) -->
+                        ${!isCorrect ? `
+                            <div class="flex items-start mb-4 p-3 rounded-lg bg-red-100 border border-red-400 text-red-800">
+                                <span class="font-bold mr-3">Tu Respuesta:</span>
+                                <span class="text-content">${formatText(item.selectedOptionText)}</span>
+                            </div>
+                        ` : ''}
+
+                        <!-- Explicación (siempre se muestra o si fue un fallo) -->
+                        ${!isCorrect ? `
+                        <div class="border-l-4 border-error-red bg-white p-3 rounded-r-lg shadow-inner">
+                            <p class="font-bold text-red-900 mb-1">Explicación del Fallo:</p>
+                            <p class="text-sm text-red-700 text-content">${formatText(item.explanation)}</p>
+                        </div>
+                        ` : ''}
+
+                    </div>
+                `;
+                reviewContainer.innerHTML += reviewHtml;
+            });
         }
 
-        // Initialize quiz on load
+        // Inicializar quiz al cargar la ventana
         window.onload = () => {
-             // Display the start screen initially
-            document.getElementById('start-screen').classList.remove('hidden');
-            document.getElementById('question-card').classList.add('hidden');
-            document.getElementById('result-screen').classList.add('hidden');
+             // Cargar el banco de preguntas por si el usuario cambia de pestaña
+            loadBankContent();
             
+            // Mostrar la pestaña de test por defecto
+            changeTab('test');
+
             // Inicializa la puntuación total a 10
             scoreDisplay.textContent = `Puntuación: 0 / ${QUESTIONS_PER_TEST}`;
         };
